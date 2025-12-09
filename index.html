@@ -12,7 +12,7 @@
         body {
             font-family: 'Quicksand', sans-serif;
             background-color: #fdf2f8; /* Pinkish background */
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23fbcfe8' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23fbcfe8' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
         }
         .animate-pulse-fast {
             animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -39,15 +39,26 @@
         .logo-shadow {
             text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
         }
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #f472b6;
+            border-radius: 10px;
+        }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
 
     <!-- Container Utama -->
-    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border-4 border-pink-200 relative min-h-[600px] flex flex-col">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border-4 border-pink-200 relative h-[80vh] min-h-[650px] flex flex-col">
         
         <!-- Header LOGO -->
-        <div class="bg-gradient-to-br from-pink-600 via-rose-500 to-orange-500 p-6 pt-8 pb-8 text-center text-white relative overflow-hidden shadow-lg z-10">
+        <div class="bg-gradient-to-br from-pink-600 via-rose-500 to-orange-500 p-4 pt-6 pb-6 text-center text-white relative overflow-hidden shadow-lg z-10 shrink-0">
             <!-- Pattern Background -->
             <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
             
@@ -56,77 +67,101 @@
                 
                 <!-- Icon Mahkota -->
                 <div class="mb-[-10px] z-20 bg-white p-2 rounded-full shadow-lg border-2 border-yellow-400">
-                    <i data-lucide="crown" class="w-8 h-8 text-yellow-500 fill-yellow-400"></i>
+                    <i data-lucide="crown" class="w-6 h-6 text-yellow-500 fill-yellow-400"></i>
                 </div>
 
                 <!-- Text Logo Box -->
-                <div class="bg-white/10 backdrop-blur-sm border-2 border-white/30 rounded-2xl px-6 py-4 pt-6 shadow-xl w-full max-w-[280px]">
-                    <h1 class="font-black text-xl tracking-wider text-pink-100 uppercase logo-shadow mb-1">
+                <div class="bg-white/10 backdrop-blur-sm border-2 border-white/30 rounded-2xl px-6 py-3 pt-5 shadow-xl w-full max-w-[260px]">
+                    <h1 class="font-black text-lg tracking-wider text-pink-100 uppercase logo-shadow mb-1">
                         ALAT SAKTI
                     </h1>
                     
                     <!-- Main Brand -->
-                    <div class="bg-gradient-to-r from-yellow-300 to-yellow-500 text-pink-700 px-4 py-1 rounded-lg font-black text-2xl shadow-lg transform -rotate-1 border-b-4 border-yellow-700 inline-block w-full">
+                    <div class="bg-gradient-to-r from-yellow-300 to-yellow-500 text-pink-700 px-4 py-1 rounded-lg font-black text-xl shadow-lg transform -rotate-1 border-b-4 border-yellow-700 inline-block w-full">
                         FBPRO PUSPI
                     </div>
                 </div>
-                
-                <p class="text-[10px] font-bold text-pink-100 mt-3 tracking-widest uppercase opacity-80">
-                    Special Edition For Bunda
-                </p>
             </div>
         </div>
 
         <!-- AREA KONTEN (Ganti-ganti halaman di sini) -->
-        <div class="flex-1 relative bg-white">
+        <div class="flex-1 relative bg-white overflow-hidden flex flex-col">
 
             <!-- HALAMAN 1: MENU PILIHAN -->
-            <div id="page-menu" class="p-6 h-full flex flex-col justify-center">
-                <p class="text-center text-gray-600 font-bold mb-6 bg-pink-50 p-3 rounded-lg border border-pink-100 text-sm">
-                    "Selamat Datang di Markas Besar Puspi!" <br> Mau dibantu apa hari ini, Bun?
+            <div id="page-menu" class="p-6 h-full overflow-y-auto custom-scrollbar">
+                <p class="text-center text-gray-600 font-bold mb-4 bg-pink-50 p-3 rounded-lg border border-pink-100 text-sm">
+                    "Selamat Datang, Bun!" <br> Pilih alat sakti di bawah ini:
                 </p>
                 
-                <div class="grid grid-cols-2 gap-4">
-                    <!-- Menu 1 -->
+                <div class="grid grid-cols-2 gap-3 pb-4">
+                    <!-- Menu 1: Cek Kesehatan -->
                     <button onclick="selectFeature('health')" class="btn-hover-effect bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 p-3 rounded-2xl flex flex-col items-center gap-2 transition text-center group h-32 justify-center">
-                        <div class="bg-blue-500 text-white p-3 rounded-full shadow-md group-hover:scale-110 transition border-2 border-white">
-                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        <div class="bg-blue-500 text-white p-2.5 rounded-full shadow-md group-hover:scale-110 transition border-2 border-white">
+                            <i data-lucide="activity" class="w-5 h-5"></i>
                         </div>
                         <span class="text-blue-800 font-bold text-xs leading-tight">Cek Kesehatan<br>Akun</span>
                     </button>
 
-                    <!-- Menu 2 -->
+                    <!-- Menu 2: Keamanan -->
                     <button onclick="selectFeature('security')" class="btn-hover-effect bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 p-3 rounded-2xl flex flex-col items-center gap-2 transition text-center group h-32 justify-center">
-                        <div class="bg-indigo-500 text-white p-3 rounded-full shadow-md group-hover:scale-110 transition border-2 border-white">
-                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        <div class="bg-indigo-500 text-white p-2.5 rounded-full shadow-md group-hover:scale-110 transition border-2 border-white">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
                         </div>
                         <span class="text-indigo-800 font-bold text-xs leading-tight">Penjaga<br>Keamanan</span>
                     </button>
 
-                    <!-- Menu 3 -->
+                    <!-- Menu 3: Sapu Haters -->
                     <button onclick="selectFeature('cleaner')" class="btn-hover-effect bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 p-3 rounded-2xl flex flex-col items-center gap-2 transition text-center group h-32 justify-center">
-                        <div class="bg-pink-500 text-white p-3 rounded-full shadow-md group-hover:scale-110 transition border-2 border-white">
-                            <i data-lucide="eraser" class="w-6 h-6"></i>
+                        <div class="bg-pink-500 text-white p-2.5 rounded-full shadow-md group-hover:scale-110 transition border-2 border-white">
+                            <i data-lucide="eraser" class="w-5 h-5"></i>
                         </div>
                         <span class="text-pink-800 font-bold text-xs leading-tight">Sapu Komen<br>Julid</span>
                     </button>
 
-                    <!-- Menu 4 -->
+                    <!-- Menu 4: Monetisasi -->
                     <button onclick="selectFeature('money')" class="btn-hover-effect bg-yellow-50 hover:bg-yellow-100 border-2 border-yellow-200 p-3 rounded-2xl flex flex-col items-center gap-2 transition text-center group h-32 justify-center">
-                        <div class="bg-yellow-500 text-white p-3 rounded-full shadow-md group-hover:scale-110 transition border-2 border-white">
-                            <i data-lucide="rocket" class="w-6 h-6"></i>
+                        <div class="bg-yellow-500 text-white p-2.5 rounded-full shadow-md group-hover:scale-110 transition border-2 border-white">
+                            <i data-lucide="rocket" class="w-5 h-5"></i>
                         </div>
                         <span class="text-yellow-800 font-bold text-xs leading-tight">Push<br>Monetasi</span>
                     </button>
+
+                    <!-- Menu 5: Ramalan Jam Emas (BARU) -->
+                    <button onclick="selectFeature('golden')" class="btn-hover-effect bg-orange-50 hover:bg-orange-100 border-2 border-orange-200 p-3 rounded-2xl flex flex-col items-center gap-2 transition text-center group h-32 justify-center">
+                        <div class="bg-orange-500 text-white p-2.5 rounded-full shadow-md group-hover:scale-110 transition border-2 border-white">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-orange-800 font-bold text-xs leading-tight">Ramalan<br>Jam Emas</span>
+                    </button>
+
+                    <!-- Menu 6: Cek Aura (BARU) -->
+                    <button onclick="selectFeature('aura')" class="btn-hover-effect bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 p-3 rounded-2xl flex flex-col items-center gap-2 transition text-center group h-32 justify-center">
+                        <div class="bg-purple-500 text-white p-2.5 rounded-full shadow-md group-hover:scale-110 transition border-2 border-white">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-purple-800 font-bold text-xs leading-tight">Cek Aura<br>Bintang</span>
+                    </button>
+                    
+                    <!-- Menu 7: Teropong Tetangga (BARU - Full Width) -->
+                    <button onclick="selectFeature('spy')" class="col-span-2 btn-hover-effect bg-teal-50 hover:bg-teal-100 border-2 border-teal-200 p-3 rounded-2xl flex flex-row items-center justify-center gap-4 transition text-center group h-24">
+                        <div class="bg-teal-500 text-white p-3 rounded-full shadow-md group-hover:scale-110 transition border-2 border-white">
+                            <i data-lucide="glasses" class="w-6 h-6"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="text-teal-800 font-bold text-sm block">Teropong Tetangga</span>
+                            <span class="text-teal-600 text-[10px]">Intip rahasia akun sebelah!</span>
+                        </div>
+                    </button>
+
                 </div>
 
-                <div class="mt-8 text-center text-gray-400 text-[10px] px-8 italic">
+                <div class="mt-4 text-center text-gray-400 text-[10px] px-8 italic pb-4">
                     Power by: Puspi Tech Center
                 </div>
             </div>
 
-            <!-- HALAMAN 2: INPUT NAMA -->
-            <div id="page-input" class="hidden p-8 h-full flex flex-col justify-center relative">
+            <!-- HALAMAN 2: INPUT NAMA / URL -->
+            <div id="page-input" class="hidden p-8 h-full flex flex-col justify-center relative overflow-y-auto">
                 <button onclick="backToMenu()" class="absolute top-2 left-4 text-gray-400 hover:text-gray-600 flex items-center gap-1 text-sm font-bold bg-gray-100 px-3 py-1 rounded-full">
                     <i data-lucide="arrow-left" class="w-4 h-4"></i> Menu
                 </button>
@@ -141,8 +176,10 @@
 
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-gray-700 font-bold mb-2 ml-1 text-sm">Nama Halaman/Akun Kreator</label>
-                        <input type="text" id="fbName" placeholder="Contoh: Dapur Bunda Ceria" class="w-full px-5 py-4 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-lg bg-gray-50 text-center font-bold text-gray-700">
+                        <label id="input-label" class="block text-gray-700 font-bold mb-2 ml-1 text-sm">Nama Halaman/Akun</label>
+                        <!-- Input field -->
+                        <input type="text" id="fbInput" placeholder="https://www.facebook.com/namahalaman" class="w-full px-5 py-4 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-sm bg-gray-50 font-medium text-gray-700 text-left">
+                        <p id="input-hint" class="text-[10px] text-red-500 mt-1 ml-1">*Wajib Link Facebook ya Bun (https://...)</p>
                     </div>
 
                     <button onclick="startProcess()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg transform active:scale-95 transition flex items-center justify-center gap-2 text-lg border-b-4 border-blue-800">
@@ -173,11 +210,11 @@
             </div>
 
             <!-- HALAMAN 4: HASIL (Dynamic Content) -->
-            <div id="page-result" class="hidden p-6 h-full flex flex-col">
+            <div id="page-result" class="hidden p-6 h-full flex flex-col overflow-y-auto custom-scrollbar">
                 <!-- Konten hasil akan di-inject lewat JS -->
                 <div id="result-content" class="flex-1 flex flex-col justify-center"></div>
                 
-                <div class="mt-4">
+                <div class="mt-4 pb-4">
                     <button onclick="backToMenu()" class="w-full bg-white text-gray-600 font-bold py-3 rounded-xl hover:bg-gray-50 text-sm border-2 border-gray-200 shadow-sm transition">
                         <i data-lucide="layout-grid" class="inline w-4 h-4 mr-1"></i> Kembali ke Menu Utama
                     </button>
@@ -198,9 +235,9 @@
                 desc: "Biar akun Bunda nggak gampang kena pembatasan, jadi video yang di-upload rame terus.",
                 icon: "activity",
                 color: "blue",
-                btnText: "Cek Kesehatan Sekarang",
+                btnText: "Cek Kesehatan",
                 loadingTexts: [
-                    "Mengecek status pelanggaran...",
+                    "Mengecek URL Halaman...",
                     "Menganalisa jangkauan postingan...",
                     "Melihat kualitas video...",
                     "Memastikan akun ramah iklan..."
@@ -213,7 +250,7 @@
                 color: "indigo",
                 btnText: "Aktifkan Penjaga",
                 loadingTexts: [
-                    "Memasang gembok digital...",
+                    "Validasi Link Profil...",
                     "Mengusir login mencurigakan...",
                     "Verifikasi perangkat Bunda...",
                     "Mengaktifkan alarm anti-hack..."
@@ -227,22 +264,61 @@
                 btnText: "Mulai Bersih-Bersih",
                 loadingTexts: [
                     "Mendeteksi kata-kata kasar...",
-                    "Mencari akun fake...",
+                    "Menelusuri Link Profil...",
                     "Menyaring komentar spam...",
                     "Memblokir aura negatif..."
                 ]
             },
             'money': {
                 title: "Booster Monetisasi",
-                desc: "Cek kelayakan konten dan ajukan percepatan review ke pusat agar cepat gajian.",
+                desc: "Cek kelayakan konten dan ajukan percepatan review ke pusat agar cepat gajian. Wajib pakai Link ya Bun.",
                 icon: "rocket",
                 color: "yellow",
                 btnText: "Nyalakan Booster",
                 loadingTexts: [
-                    "Cek lisensi musik & video...",
+                    "Validasi URL Halaman...",
                     "Scanning pelanggaran OKT...",
                     "Menghubungi Tim Review...",
                     "Mengirim sinyal prioritas..."
+                ]
+            },
+            'golden': {
+                title: "Ramalan Jam Emas",
+                desc: "Bingung upload jam berapa? Biar algoritma yang pilihkan waktu terbaik buat Bunda.",
+                icon: "clock",
+                color: "orange",
+                btnText: "Cari Jam Hoki",
+                loadingTexts: [
+                    "Menghitung rotasi algoritma...",
+                    "Melihat kebiasaan link followers...",
+                    "Sinkronisasi server pusat...",
+                    "Menemukan celah waktu viral..."
+                ]
+            },
+            'aura': {
+                title: "Cek Aura Bintang",
+                desc: "Seberapa kuat pesona Bunda di kamera? Cek apakah wajah Bunda ada bakat jadi artis FBPro.",
+                icon: "sparkles",
+                color: "purple",
+                btnText: "Scan Aura Saya",
+                loadingTexts: [
+                    "Menyalakan kamera ghaib...",
+                    "Mengukur kadar glowing...",
+                    "Analisa daya tarik...",
+                    "Mendeteksi aura selebriti..."
+                ]
+            },
+            'spy': {
+                title: "Teropong Tetangga",
+                desc: "Intip strategi akun saingan atau tetangga. Kenapa akun dia bisa rame? Kita bongkar rahasianya!",
+                icon: "glasses",
+                color: "teal",
+                btnText: "Mulai Memata-matai",
+                loadingTexts: [
+                    "Menyamar jadi followers...",
+                    "Menyalin resep rahasia...",
+                    "Mengintip data analitik...",
+                    "Mencuri strategi viral..."
                 ]
             }
         };
@@ -255,6 +331,20 @@
             document.getElementById('input-title').innerText = data.title;
             document.getElementById('input-desc').innerText = data.desc;
             document.getElementById('btn-action-text').innerText = data.btnText;
+            
+            // Logic Placeholder & Label (SEMUA SAMA SEKARANG)
+            const inputField = document.getElementById('fbInput');
+            const labelField = document.getElementById('input-label');
+            const hintField = document.getElementById('input-hint');
+            
+            // Format Default Link untuk SEMUA
+            if (featureId === 'spy') {
+                 labelField.innerText = "Tempel Link Akun Target (Tetangga)";
+            } else {
+                 labelField.innerText = "Tempel Link Facebook Bunda";
+            }
+            
+            inputField.placeholder = "https://www.facebook.com/namahalaman";
             
             // Set Icon color and type
             const iconContainer = document.getElementById('input-icon-container');
@@ -272,16 +362,27 @@
         }
 
         function backToMenu() {
-            document.getElementById('fbName').value = ''; // Reset input
+            document.getElementById('fbInput').value = ''; // Reset input
             document.getElementById('page-input').classList.add('hidden');
             document.getElementById('page-result').classList.add('hidden');
             document.getElementById('page-menu').classList.remove('hidden');
         }
 
         function startProcess() {
-            const name = document.getElementById('fbName').value;
-            if (!name) {
-                alert("Isi dulu nama Akun/Halamannya ya Bun, biar nggak salah sasaran.");
+            const inputValue = document.getElementById('fbInput').value.trim();
+
+            // VALIDASI UMUM: KOSONG
+            if (!inputValue) {
+                alert("Linknya ditempel dulu ya Bun di kolom isian.");
+                return;
+            }
+
+            // VALIDASI GLOBAL: SEMUA HARUS LINK FACEBOOK
+            // Cek apakah ada kata facebook.com atau fb.com atau fb.watch
+            const isFbLink = inputValue.includes('facebook.com') || inputValue.includes('fb.com') || inputValue.includes('fb.watch');
+            
+            if (!isFbLink) {
+                alert("Aduh Bun, linknya salah! \nHarus Link Facebook yang valid ya.\nContoh: https://www.facebook.com/halamanbunda");
                 return;
             }
 
@@ -311,10 +412,15 @@
                 if (progress === 100) {
                     clearInterval(interval);
                     setTimeout(() => {
-                        showResult(name);
+                        // Untuk tampilan hasil, kita pakai nama generik saja karena inputnya Link
+                        let displayName = "Akun Bunda";
+                        if (currentFeature === 'spy') {
+                            displayName = "Akun Target";
+                        }
+                        showResult(displayName);
                     }, 500);
                 }
-            }, 80);
+            }, 60); 
         }
 
         function showResult(name) {
@@ -325,17 +431,21 @@
             const container = document.getElementById('result-content');
             let htmlContent = '';
 
-            // LOGIC HASIL BERDASARKAN FITUR
+            // LOGIC HASIL (EXISTING + NEW)
             if (currentFeature === 'health') {
                 htmlContent = `
                     <div class="text-center animate-pulse-once">
                         <div class="bg-green-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-white shadow-lg">
                             <i data-lucide="check-circle" class="w-12 h-12 text-green-600"></i>
                         </div>
-                        <h2 class="text-2xl font-bold text-green-800">AKUN PRIMA!</h2>
-                        <p class="text-green-600 mb-6 font-medium text-sm">Siap buat konten viral, Bun!</p>
+                        <h2 class="text-2xl font-bold text-green-800">LINK TERVERIFIKASI!</h2>
+                        <p class="text-green-600 mb-6 font-medium text-sm">Akun Prima, siap buat konten viral Bun!</p>
                         
                         <div class="bg-gray-50 rounded-xl p-4 text-left space-y-3 text-sm border border-gray-200 shadow-inner">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600 font-semibold">Status Link</span>
+                                <span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold shadow-sm">AKTIF</span>
+                            </div>
                             <div class="flex justify-between items-center">
                                 <span class="text-gray-600 font-semibold">Status Pelanggaran</span>
                                 <span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold shadow-sm">NOL (BERSIH)</span>
@@ -344,14 +454,10 @@
                                 <span class="text-gray-600 font-semibold">Rekomendasi Profil</span>
                                 <span class="bg-blue-200 text-blue-800 px-2 py-1 rounded text-xs font-bold shadow-sm">DIREKOMENDASIKAN</span>
                             </div>
-                            <div class="flex justify-between items-center">
-                                <span class="text-gray-600 font-semibold">Kualitas Konten</span>
-                                <span class="text-green-600 font-bold flex items-center gap-1"><i data-lucide="star" class="w-3 h-3 fill-green-600"></i> Original</span>
-                            </div>
                         </div>
-                        <div class="mt-4 bg-yellow-50 p-3 rounded-lg text-yellow-800 text-xs border border-yellow-200">
+                         <div class="mt-4 bg-yellow-50 p-3 rounded-lg text-yellow-800 text-xs border border-yellow-200">
                             <i data-lucide="lightbulb" class="inline w-3 h-3 mr-1"></i>
-                            <b>Tips Puspi:</b> Pertahankan upload rutin jam 7 malam ya Bun.
+                            <b>Tips:</b> Pertahankan upload rutin jam 7 malam ya Bun.
                         </div>
                     </div>
                 `;
@@ -363,7 +469,7 @@
                             <i data-lucide="shield-check" class="w-12 h-12 text-indigo-600"></i>
                         </div>
                         <h2 class="text-2xl font-bold text-indigo-900">PENJAGA AKTIF!</h2>
-                        <p class="text-indigo-600 mb-6 font-medium text-sm">Akun "${name}" sudah digembok.</p>
+                        <p class="text-indigo-600 mb-6 font-medium text-sm">Link Akun sudah digembok sistem.</p>
                         
                         <div class="space-y-3">
                             <div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-sm flex items-center gap-3">
@@ -373,16 +479,9 @@
                                     <div class="text-sm font-bold text-gray-700">Otomatis Blokir</div>
                                 </div>
                             </div>
-                            <div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-sm flex items-center gap-3">
-                                <div class="bg-indigo-50 p-2 rounded-full"><i data-lucide="globe" class="text-indigo-500 w-5 h-5"></i></div>
-                                <div class="text-left">
-                                    <div class="text-[10px] text-gray-400 font-bold uppercase">Lokasi Login</div>
-                                    <div class="text-sm font-bold text-gray-700">Terkunci di Lokasi Bunda</div>
-                                </div>
-                            </div>
                         </div>
                          <div class="mt-4 text-xs text-indigo-500 bg-indigo-50 p-2 rounded-lg">
-                            *Notifikasi akan masuk ke HP Bunda jika ada yang coba-coba iseng.
+                            *Notifikasi akan masuk ke HP Bunda jika ada yang iseng.
                         </div>
                     </div>
                 `;
@@ -395,15 +494,11 @@
                             <i data-lucide="sparkles" class="w-12 h-12 text-pink-600"></i>
                         </div>
                         <h2 class="text-2xl font-bold text-pink-800">KINCLONG!</h2>
-                        <p class="text-pink-600 mb-6 font-medium text-sm">Kolom komentar sudah bersih, Bun.</p>
+                        <p class="text-pink-600 mb-6 font-medium text-sm">Kolom komentar di link ini sudah bersih.</p>
                         
                         <div class="bg-pink-50 border border-pink-200 rounded-xl p-5 relative overflow-hidden shadow-inner">
-                             <div class="absolute -right-2 -top-2 bg-pink-200 w-12 h-12 rounded-full opacity-50"></div>
                             <div class="text-5xl font-black text-pink-600 mb-1 tracking-tighter">${deletedCount}</div>
                             <div class="text-sm text-gray-600 font-bold">Komentar/Spam Dihapus</div>
-                            <div class="mt-3 text-xs text-gray-500 italic bg-white/50 p-2 rounded-lg">
-                                "Menghapus kata: 'kasar', 'jelek', 'link penipuan'..."
-                            </div>
                         </div>
                         <div class="mt-4 text-xs text-gray-400">
                             Sekarang Bunda bisa baca komen fans dengan tenang.
@@ -419,21 +514,14 @@
                             <i data-lucide="rocket" class="w-12 h-12 text-yellow-600"></i>
                         </div>
                         <h2 class="text-2xl font-bold text-yellow-800">BOOSTER AKTIF!</h2>
-                        <p class="text-yellow-700 mb-6 font-medium text-sm">Data akun Bunda sudah ditaruh di tumpukan paling atas.</p>
+                        <p class="text-yellow-700 mb-6 font-medium text-sm">Link sudah masuk antrian prioritas review.</p>
                         
                         <div class="bg-yellow-50 rounded-xl p-4 border border-yellow-200 space-y-3 text-left">
                             <div class="flex items-center gap-3">
                                 <div class="bg-green-100 p-1 rounded-full border border-green-200"><i data-lucide="check" class="w-4 h-4 text-green-600"></i></div>
                                 <div class="text-left flex-1">
-                                    <div class="text-[10px] text-gray-500 uppercase font-bold">Cek Kelayakan Konten</div>
-                                    <div class="text-sm font-bold text-green-700">Lolos Kualifikasi Original</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <div class="bg-green-100 p-1 rounded-full border border-green-200"><i data-lucide="check" class="w-4 h-4 text-green-600"></i></div>
-                                <div class="text-left flex-1">
-                                    <div class="text-[10px] text-gray-500 uppercase font-bold">Status Pelanggaran (OKT)</div>
-                                    <div class="text-sm font-bold text-green-700">Bersih & Aman</div>
+                                    <div class="text-[10px] text-gray-500 uppercase font-bold">Validasi Link</div>
+                                    <div class="text-sm font-bold text-green-700">Link Valid & Aktif</div>
                                 </div>
                             </div>
                              <div class="flex items-center gap-3">
@@ -444,10 +532,96 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="mt-4 text-xs text-yellow-800 bg-white p-3 rounded-lg border border-yellow-200 text-left shadow-sm">
-                            <i data-lucide="info" class="w-3 h-3 inline mr-1 fill-yellow-100"></i>
-                            <b>Catatan Puspi:</b> Tunggu notifikasi dalam 3-7 hari kerja ya Bun. Sambil nunggu, jangan lupa upload minimal 1 video sehari biar makin lancar.
+                            <b>Catatan Puspi:</b> Tunggu notifikasi 3-7 hari kerja ya Bun.
+                        </div>
+                    </div>
+                `;
+            }
+            // --- FITUR BARU ---
+            else if (currentFeature === 'golden') {
+                const hour = Math.floor(Math.random() * (21 - 16 + 1)) + 16; // Random jam 16 - 21
+                const minute = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+                
+                htmlContent = `
+                    <div class="text-center">
+                        <div class="bg-orange-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-white shadow-lg">
+                            <i data-lucide="clock" class="w-12 h-12 text-orange-600"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-orange-800">WAKTU EMAS!</h2>
+                        <p class="text-orange-600 mb-6 font-medium text-sm">Upload di jam ini biar FYP ya Bun!</p>
+                        
+                        <div class="bg-gradient-to-r from-orange-400 to-pink-500 text-white rounded-xl p-6 shadow-lg transform rotate-1 mb-4">
+                            <div class="text-xs uppercase tracking-widest font-bold mb-1 opacity-80">Jam Hoki Hari Ini</div>
+                            <div class="text-5xl font-black tracking-tighter drop-shadow-md">${hour}:${minute} <span class="text-lg">WIB</span></div>
+                        </div>
+
+                        <div class="bg-orange-50 p-3 rounded-lg border border-orange-200 text-left text-orange-900 text-xs">
+                             <i data-lucide="zap" class="inline w-3 h-3 mr-1 fill-orange-500"></i>
+                             <b>Tips:</b> Jangan lupa balas 3 komentar pertama sesaat setelah upload biar didorong algoritma!
+                        </div>
+                    </div>
+                `;
+            }
+            else if (currentFeature === 'aura') {
+                const score = Math.floor(Math.random() * (100 - 85 + 1)) + 85; // 85-100
+                htmlContent = `
+                    <div class="text-center">
+                        <div class="bg-purple-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-white shadow-lg">
+                            <i data-lucide="sparkles" class="w-12 h-12 text-purple-600 animate-spin-slow"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-purple-800">GLOWING PARAH!</h2>
+                        <p class="text-purple-600 mb-4 font-medium text-sm">Hasil scan link menunjukkan aura kuat!</p>
+                        
+                        <div class="relative pt-1 px-4 mb-6">
+                            <div class="flex mb-2 items-center justify-between">
+                                <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-purple-600 bg-purple-200">
+                                    Skor Aura
+                                </span>
+                                <div class="text-right">
+                                    <span class="text-xs font-semibold inline-block text-purple-600">
+                                        ${score}%
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="overflow-hidden h-4 mb-4 text-xs flex rounded bg-purple-200">
+                                <div style="width:${score}%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-purple-500 transition-all duration-1000"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-purple-50 p-4 rounded-xl border border-purple-200 text-center italic text-purple-800 font-bold text-sm">
+                            "${score > 95 ? 'Wajah Bunda cocok masuk TV! Artis papan atas lewat!' : 'Pesona Bunda bikin followers betah nonton video lama-lama!'}"
+                        </div>
+                    </div>
+                `;
+            }
+            else if (currentFeature === 'spy') {
+                const secrets = [
+                    "Dia sering balas komen pake stiker lucu!",
+                    "Dia suka upload video durasi 1 menit 5 detik.",
+                    "Ternyata dia sering share video ke grup masak!",
+                    "Dia pakai musik yang lagi viral tapi suaranya dikecilin."
+                ];
+                const randomSecret = secrets[Math.floor(Math.random() * secrets.length)];
+
+                htmlContent = `
+                    <div class="text-center">
+                        <div class="bg-teal-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-white shadow-lg">
+                            <i data-lucide="glasses" class="w-12 h-12 text-teal-600"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-teal-800">TARGET TERKUNCI!</h2>
+                        <p class="text-teal-600 mb-6 font-medium text-sm">Data rahasia dari link target berhasil dicuri.</p>
+                        
+                        <div class="bg-white border-2 border-teal-100 rounded-xl p-4 shadow-sm relative overflow-hidden text-left">
+                            <div class="absolute top-0 right-0 bg-teal-500 text-white text-[10px] px-2 py-1 rounded-bl-lg font-bold">RAHASIA</div>
+                            <h4 class="font-bold text-gray-700 text-sm mb-2">Kenapa dia bisa rame?</h4>
+                            <p class="text-teal-700 font-medium text-lg leading-snug">
+                                "${randomSecret}"
+                            </p>
+                        </div>
+
+                        <div class="mt-4 text-xs text-gray-500 bg-teal-50 p-3 rounded-lg border border-teal-200 text-center">
+                            Yuk Bunda tiru strateginya biar ikutan rame!
                         </div>
                     </div>
                 `;
